@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SlideQuiz AI — Turn lecture material into practice quizzes</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🧠 SlideQuiz <span>AI</span></div>
+  <div class="tagline">Lecture material in. Practice quiz out.</div>
+  <div class="health" id="healthBadge">checking engine…</div>
+</header>
+
+<main class="container">
+  <ol class="steps" id="stepsBar">
+    <li data-step="1" class="active">1. Material</li>
+    <li data-step="2">2. Answer</li>
+    <li data-step="3">3. Results</li>
+  </ol>
+
+  <!-- STEP 1 : MATERIAL -->
+  <section id="step1" class="card">
+    <h1>Turn your lecture notes into a quiz</h1>
+    <p class="sub">Paste text or upload a PDF of your slides / notes. AI writes the questions — multiple choice and fill-in-the-blank — then you answer and get graded instantly, with an explanation for every question.</p>
+
+    <div class="input-row">
+      <div class="field">
+        <label for="materialText">Paste lecture material</label>
+        <textarea id="materialText" rows="10" placeholder="Paste a few paragraphs of lecture notes here — definitions, facts, comparisons work best…"></textarea>
+        <div class="meta"><span id="charCount">0 characters</span><span id="minHint">min ~200 characters</span></div>
+      </div>
+      <div class="field side">
+        <label>Or upload a PDF</label>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="pdfInput" accept="application/pdf" hidden>
+          <span class="dz-icon">📄</span>
+          <span id="dropLabel">Drop a PDF here or click to browse</span>
+          <span class="dz-small" id="pdfName"></span>
+        </label>
+        <button class="btn ghost" id="sampleBtn" type="button">✨ Use sample lecture (OSI model)</button>
+        <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+      </div>
+    </div>
+
+    <div class="options">
+      <label>Questions
+        <select id="countSelect">
+          <option value="5">5</option>
+          <option value="8" selected>8</option>
+          <option value="10">10</option>
+        </select>
+      </label>
+      <label>Type
+        <select id="typeSelect">
+          <option value="mixed" selected>Mixed (MCQ + fill-in)</option>
+          <option value="mcq">Multiple choice only</option>
+          <option value="fill">Fill-in-the-blank only</option>
+        </select>
+      </label>
+      <button class="btn primary big" id="generateBtn" type="button">Generate quiz →</button>
+    </div>
+    <div class="error" id="step1Error" hidden></div>
+    <div class="loading" id="generating" hidden>
+      <div class="spinner"></div>
+      <span id="generatingText">Reading your material and writing questions…</span>
+    </div>
+  </section>
+
+  <!-- STEP 2 : QUIZ -->
+  <section id="step2" class="card" hidden>
+    <div class="quiz-head">
+      <h2>Your quiz</h2>
+      <span class="engine-badge" id="engineBadge"></span>
+    </div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <p class="progress-text" id="progressText"></p>
+    <div id="questions"></div>
+    <div class="actions">
+      <button class="btn ghost" id="backBtn" type="button">← Back to material</button>
+      <button class="btn primary big" id="submitBtn" type="button">Check my answers</button>
+    </div>
+    <div class="error" id="step2Error" hidden></div>
+  </section>
+
+  <!-- STEP 3 : RESULTS -->
+  <section id="step3" class="card" hidden>
+    <h2>Results</h2>
+    <div class="score-wrap">
+      <div class="score-ring"><span id="scoreText">0/0</span></div>
+      <div>
+        <div class="score-line" id="scoreLine"></div>
+        <div class="score-sub" id="scoreSub"></div>
+      </div>
+    </div>
+    <div id="review"></div>
+    <div class="actions">
+      <button class="btn ghost" id="retryBtn" type="button">↻ Try again (same questions)</button>
+      <button class="btn primary" id="newBtn" type="button">New material →</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    SlideQuiz AI — built for SLAY HACKS 2026. Questions are generated from your material only;
+    nothing you paste is stored on a server. AI engine: Groq (gpt-oss-120b) with a fully offline fallback.
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

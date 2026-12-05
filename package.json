@@ -1,0 +1,18 @@
+{
+  "name": "slidequiz-ai",
+  "version": "1.0.0",
+  "description": "Turn lecture slides and notes into practice quizzes with AI-generated questions, instant grading, and explanations.",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/fallback.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pdf-parse": "^1.1.1"
+  },
+  "license": "MIT"
+}
